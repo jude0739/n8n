@@ -120,9 +120,11 @@ export function createUpdateNodeParametersTool(
 	logger?: Logger,
 	instanceUrl?: string,
 ) {
-	return tool(
+	const DISPLAY_TITLE = 'Updating node parameters';
+
+	const dynamicTool = tool(
 		async (input, config) => {
-			const reporter = createProgressReporter(config, 'update_node_parameters');
+			const reporter = createProgressReporter(config, 'update_node_parameters', DISPLAY_TITLE);
 
 			try {
 				// Validate input using Zod schema
@@ -233,4 +235,9 @@ export function createUpdateNodeParametersTool(
 			schema: updateNodeParametersSchema,
 		},
 	);
+
+	return {
+		tool: dynamicTool,
+		displayTitle: DISPLAY_TITLE,
+	};
 }

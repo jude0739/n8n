@@ -14,6 +14,8 @@ import type {
 export function createProgressReporter<TToolName extends string = string>(
 	config: ToolRunnableConfig & LangGraphRunnableConfig,
 	toolName: TToolName,
+	displayTitle: string,
+	customDisplayTitle?: string,
 ): ProgressReporter {
 	const toolCallId = config.toolCall?.id;
 
@@ -26,6 +28,8 @@ export function createProgressReporter<TToolName extends string = string>(
 			type: 'tool',
 			toolName,
 			toolCallId,
+			displayTitle,
+			customDisplayTitle,
 			status: 'running',
 			updates: [
 				{
@@ -41,6 +45,8 @@ export function createProgressReporter<TToolName extends string = string>(
 			type: 'tool',
 			toolName,
 			toolCallId,
+			displayTitle,
+			customDisplayTitle,
 			status: 'running',
 			updates: [
 				{
@@ -56,6 +62,8 @@ export function createProgressReporter<TToolName extends string = string>(
 			type: 'tool',
 			toolName,
 			toolCallId,
+			displayTitle,
+			customDisplayTitle,
 			status: 'completed',
 			updates: [
 				{
@@ -71,6 +79,8 @@ export function createProgressReporter<TToolName extends string = string>(
 			type: 'tool',
 			toolName,
 			toolCallId,
+			displayTitle,
+			customDisplayTitle,
 			status: 'error',
 			updates: [
 				{

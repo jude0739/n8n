@@ -77,6 +77,8 @@ export namespace ChatUI {
 		type: 'tool';
 		toolName: string;
 		toolCallId?: string;
+		displayTitle?: string;
+		customDisplayTitle?: string;
 		status: 'running' | 'completed' | 'error';
 		updates: Array<{
 			type: 'input' | 'output' | 'progress' | 'error';
