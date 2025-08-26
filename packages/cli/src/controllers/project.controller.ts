@@ -61,6 +61,7 @@ export class ProjectController {
 			this.eventService.emit('team-project-created', {
 				userId: req.user.id,
 				role: req.user.role,
+				ui_context: payload.ui_context,
 			});
 
 			return {
