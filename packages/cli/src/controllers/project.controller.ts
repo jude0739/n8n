@@ -74,7 +74,7 @@ export class ProjectController {
 						project:
 							relations
 								.find((pr) => pr.userId === req.user.id)
-								?.roleEntity.scopes.map((scope) => scope.slug) || [],
+								?.role.scopes.map((scope) => scope.slug) || [],
 					}),
 				],
 			};
@@ -104,14 +104,14 @@ export class ProjectController {
 		for (const pr of relations) {
 			const result: ProjectRequest.GetMyProjectsResponse[number] = Object.assign(
 				this.projectRepository.create(pr.project),
-				{ role: pr.role, scopes: [] },
+				{ role: pr.role.slug, scopes: [] },
 			);
 
 			if (result.scopes) {
 				result.scopes.push(
 					...combineScopes({
 						global: getRoleScopes(req.user.role),
-						project: pr.roleEntity.scopes.map((scope) => scope.slug),
+						project: pr.role.scopes.map((scope) => scope.slug),
 					}),
 				);
 			}
@@ -162,7 +162,7 @@ export class ProjectController {
 				project:
 					relations
 						.find((pr) => pr.userId === req.user.id)
-						?.roleEntity.scopes.map((scope) => scope.slug) ?? [],
+						?.role.scopes.map((scope) => scope.slug) ?? [],
 			}),
 		];
 		return {
@@ -195,14 +195,12 @@ export class ProjectController {
 				email: r.user.email,
 				firstName: r.user.firstName,
 				lastName: r.user.lastName,
-				role: r.role,
+				role: r.role.slug,
 			})),
 			scopes: [
 				...combineScopes({
 					global: getRoleScopes(req.user.role),
-					...(myRelation
-						? { project: myRelation.roleEntity.scopes.map((scope) => scope.slug) }
-						: {}),
+					...(myRelation ? { project: myRelation.role.scopes.map((scope) => scope.slug) } : {}),
 				}),
 			],
 		};

@@ -40,7 +40,7 @@ export class Role {
 	})
 	roleType: 'global' | 'project' | 'workflow' | 'credential'; // Type of the role, e.g., global, project, or workflow
 
-	@OneToMany('ProjectRelation', 'roleEntity')
+	@OneToMany('ProjectRelation', 'role')
 	projectRelations: ProjectRelation[];
 
 	@ManyToMany(() => Scope, {

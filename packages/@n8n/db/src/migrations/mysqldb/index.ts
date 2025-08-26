@@ -192,6 +192,5 @@ export const mysqlMigrations: Migration[] = [
 	AddRolesTables1750252139167,
 	LinkRoleToUserTable1750252139168,
 	AddInputsOutputsToTestCaseExecution1752669793000,
-	AddScopeTables1750252139166,
 	LinkRoleToProjectRelationTable1753953244168,
 ];

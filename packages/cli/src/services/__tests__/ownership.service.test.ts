@@ -10,13 +10,14 @@ import {
 	SharedWorkflowRepository,
 	UserRepository,
 } from '@n8n/db';
+import { PROJECT_OWNER_ROLE_SLUG } from '@n8n/permissions';
+import { mockCredential, mockProject } from '@test/mock-objects';
 import { mock } from 'jest-mock-extended';
 import { v4 as uuid } from 'uuid';
 
-import { OwnershipService } from '@/services/ownership.service';
-import { mockCredential, mockProject } from '@test/mock-objects';
-
 import { CacheService } from '../cache/cache.service';
+
+import { OwnershipService } from '@/services/ownership.service';
 
 describe('OwnershipService', () => {
 	const userRepository = mockInstance(UserRepository);
@@ -64,7 +65,7 @@ describe('OwnershipService', () => {
 			const project = new Project();
 			const owner = new User();
 			const projectRelation = new ProjectRelation();
-			projectRelation.role = 'project:personalOwner';
+			projectRelation.role = { slug: PROJECT_OWNER_ROLE_SLUG } as any;
 			(projectRelation.project = project), (projectRelation.user = owner);
 
 			projectRelationRepository.getPersonalProjectOwners.mockResolvedValueOnce([projectRelation]);
@@ -91,7 +92,7 @@ describe('OwnershipService', () => {
 			const owner = new User();
 			owner.id = uuid();
 			const projectRelation = new ProjectRelation();
-			projectRelation.role = 'project:personalOwner';
+			projectRelation.role = { slug: PROJECT_OWNER_ROLE_SLUG } as any;
 			(projectRelation.project = project), (projectRelation.user = owner);
 
 			cacheService.getHashValue.mockResolvedValueOnce(owner);
@@ -114,7 +115,7 @@ describe('OwnershipService', () => {
 			const mockOwner = new User();
 
 			const projectRelation = Object.assign(new ProjectRelation(), {
-				role: 'project:personalOwner',
+				role: PROJECT_OWNER_ROLE_SLUG,
 				project: mockProject,
 				user: mockOwner,
 			});
